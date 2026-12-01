@@ -8,11 +8,11 @@ import java.util.Scanner;
 
 public class SecretEntrance implements Challenge<Integer, Integer> {
     private static final String INPUT_FILE = "SecretEntrance.txt";
+    private List<DialChange> values;
 
     @Override
     public Integer partOne() {
-        InputStream input = getChallengeInput();
-        List<DialChange> values = readFileValues(input);
+        List<DialChange> values = getValues();
 
         Dial dial = new Dial(false);
 
@@ -26,8 +26,7 @@ public class SecretEntrance implements Challenge<Integer, Integer> {
 
     @Override
     public Integer partTwo() {
-        InputStream input = getChallengeInput();
-        List<DialChange> values = readFileValues(input);
+        List<DialChange> values = getValues();
 
         Dial dial = new Dial(true);
 
@@ -37,6 +36,13 @@ public class SecretEntrance implements Challenge<Integer, Integer> {
         });
 
         return dial.getAmountOfTimesDialOnZero();
+    }
+
+    private List<DialChange> getValues() {
+        if (values == null) {
+            values = readFileValues(getChallengeInput());
+        }
+        return values;
     }
 
     private List<DialChange> readFileValues(InputStream file) {
@@ -52,6 +58,6 @@ public class SecretEntrance implements Challenge<Integer, Integer> {
 
     private InputStream getChallengeInput() {
         var classLoader = SecretEntrance.class.getClassLoader();
-        return classLoader.getResourceAsStream(SecretEntrance.INPUT_FILE);
+        return classLoader.getResourceAsStream(INPUT_FILE);
     }
 }
